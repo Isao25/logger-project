@@ -1,0 +1,7 @@
+com/activitylogger/App.class
+com/activitylogger/persistence/DatabaseManager.class
+com/activitylogger/ui/MainController.class
+com/activitylogger/model/LogEntry.class
+com/activitylogger/model/Patient.class
+com/activitylogger/service/LogService.class
+com/activitylogger/interceptor/EventInterceptor.class

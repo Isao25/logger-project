@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.activitylogger.ui.MainController"
+            stylesheets="@/com/activitylogger/ui/styles.css">
+    <top>
+        <HBox spacing="12" styleClass="app-header" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="16" right="20" bottom="16" left="20"/>
+            </padding>
+            <Label text="Clínica San Martín" styleClass="app-title"/>
+            <Label text="Activity Logger" styleClass="app-subtitle"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Sistema de gestión clínica" styleClass="app-tag"/>
+        </HBox>
+    </top>
+    <center>
+        <TabPane fx:id="views" tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+            <tabs>
+                <Tab text="Pacientes">
+                    <VBox spacing="16" styleClass="tab-content">
+                        <padding>
+                            <Insets top="18" right="24" bottom="24" left="24"/>
+                        </padding>
+                        <Label text="Registro de pacientes" styleClass="section-title"/>
+                        <VBox spacing="14" styleClass="card">
+                            <GridPane hgap="12" vgap="12">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="30"/>
+                                    <ColumnConstraints percentWidth="70"/>
+                                </columnConstraints>
+                                <Label text="Nombre" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextField fx:id="tfPaciente" promptText="Ej. María" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <Label text="Apellidos" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextField fx:id="tfApellidos" promptText="Ej. Pérez Gómez" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                <Label text="DNI" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextField fx:id="tfDni" promptText="Ej. 12345678" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                <Label text="Fecha de nacimiento" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <DatePicker fx:id="dpNacimiento" promptText="Seleccione fecha" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                <Label text="Sexo" GridPane.rowIndex="4" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <ComboBox fx:id="cbSexo" promptText="Seleccione" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                <Label text="Teléfono" GridPane.rowIndex="5" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextField fx:id="tfTelefono" promptText="Ej. 999888777" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                                <Label text="Email" GridPane.rowIndex="6" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextField fx:id="tfEmail" promptText="Ej. maria@correo.com" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                                <Label text="Dirección" GridPane.rowIndex="7" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextField fx:id="tfDireccion" promptText="Ej. Av. Principal 123" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                            </GridPane>
+                            <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="actions">
+                                <Button fx:id="btnLimpiarPaciente" text="Limpiar" styleClass="btn-secondary"/>
+                                <Button fx:id="btnActualizarPaciente" text="Actualizar" styleClass="btn-secondary"/>
+                                <Button fx:id="btnRegistrarPaciente" text="Registrar paciente" styleClass="btn-primary"/>
+                            </HBox>
+                        </VBox>
+                        <Label text="Listado de pacientes" styleClass="section-title"/>
+                        <VBox spacing="12" styleClass="card">
+                            <TableView fx:id="tblPacientes" prefHeight="280">
+                                <columns>
+                                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="160"/>
+                                    <TableColumn fx:id="colApellidos" text="Apellidos" prefWidth="200"/>
+                                    <TableColumn fx:id="colDni" text="DNI" prefWidth="120"/>
+                                    <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="140"/>
+                                    <TableColumn fx:id="colEmail" text="Email" prefWidth="220"/>
+                                </columns>
+                            </TableView>
+                            <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="actions">
+                                <Button fx:id="btnEliminarPaciente" text="Eliminar" styleClass="btn-secondary"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Citas">
+                    <VBox spacing="16" styleClass="tab-content">
+                        <padding>
+                            <Insets top="18" right="24" bottom="24" left="24"/>
+                        </padding>
+                        <Label text="Agendamiento de citas" styleClass="section-title"/>
+                        <VBox spacing="14" styleClass="card">
+                            <GridPane hgap="12" vgap="12">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="30"/>
+                                    <ColumnConstraints percentWidth="70"/>
+                                </columnConstraints>
+                                <Label text="Paciente" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextField fx:id="tfPacienteCita" promptText="Nombre del paciente" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <Label text="Especialidad" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <ComboBox fx:id="cbEspecialidad" promptText="Seleccione especialidad" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                <Label text="Médico" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextField fx:id="tfMedico" promptText="Ej. Dr. Soto" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                <Label text="Fecha de cita" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <DatePicker fx:id="dpFechaCita" promptText="Seleccione fecha" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                <Label text="Turno" GridPane.rowIndex="4" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <ComboBox fx:id="cbTurno" promptText="Seleccione" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                <Label text="Motivo" GridPane.rowIndex="5" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextField fx:id="tfMotivoCita" promptText="Ej. Control general" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                                <Label text="Notas" GridPane.rowIndex="6" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextArea fx:id="taNotasCita" promptText="Observaciones adicionales" prefRowCount="3" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                            </GridPane>
+                            <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="actions">
+                                <Button fx:id="btnLimpiarCita" text="Limpiar" styleClass="btn-secondary"/>
+                                <Button fx:id="btnAgendarCita" text="Agendar cita" styleClass="btn-primary"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Atención">
+                    <VBox spacing="16" styleClass="tab-content">
+                        <padding>
+                            <Insets top="18" right="24" bottom="24" left="24"/>
+                        </padding>
+                        <Label text="Registro de atención" styleClass="section-title"/>
+                        <VBox spacing="14" styleClass="card">
+                            <GridPane hgap="12" vgap="12">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="30"/>
+                                    <ColumnConstraints percentWidth="70"/>
+                                </columnConstraints>
+                                <Label text="Paciente" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextField fx:id="tfPacienteAtencion" promptText="Nombre del paciente" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <Label text="Diagnóstico" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextField fx:id="tfDiagnostico" promptText="Ej. Faringitis" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                <Label text="Severidad" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <ComboBox fx:id="cbSeveridad" promptText="Seleccione" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                <Label text="Presión arterial" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextField fx:id="tfPresion" promptText="Ej. 120/80" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                <Label text="Temperatura" GridPane.rowIndex="4" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextField fx:id="tfTemperatura" promptText="Ej. 36.5" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                <Label text="Observaciones" GridPane.rowIndex="5" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextArea fx:id="taObservaciones" promptText="Detalle clínico" prefRowCount="4" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                                <Label text="Tratamiento" GridPane.rowIndex="6" GridPane.columnIndex="0" styleClass="field-label"/>
+                                <TextArea fx:id="taTratamiento" promptText="Indicaciones y tratamiento" prefRowCount="3" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                            </GridPane>
+                            <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="actions">
+                                <Button fx:id="btnLimpiarAtencion" text="Limpiar" styleClass="btn-secondary"/>
+                                <Button fx:id="btnRegistrarAtencion" text="Registrar atención" styleClass="btn-primary"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Auditoría">
+                    <VBox spacing="16" styleClass="tab-content">
+                        <padding>
+                            <Insets top="18" right="24" bottom="24" left="24"/>
+                        </padding>
+                        <Label text="Auditoría y trazabilidad" styleClass="section-title"/>
+                        <VBox spacing="12" styleClass="card">
+                            <TableView fx:id="tblLogs" prefHeight="450">
+                                <columns>
+                                    <TableColumn fx:id="colHora" text="Hora" prefWidth="100"/>
+                                    <TableColumn fx:id="colAccion" text="Acción" prefWidth="120"/>
+                                    <TableColumn fx:id="colComponente" text="Componente" prefWidth="200"/>
+                                    <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="400"/>
+                                </columns>
+                            </TableView>
+                            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="actions">
+                                <Label fx:id="lblTotal" text="Total de acciones: 0" styleClass="muted"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="btnLimpiarLogs" text="Limpiar logs" styleClass="btn-secondary"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
